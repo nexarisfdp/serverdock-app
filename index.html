@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServerDock : administrer ses serveurs Linux depuis un Mac</title>
+<meta name="description" content="Application macOS native et gratuite pour administrer des serveurs Linux par SSH : terminal, fichiers, monitoring et services. Sans compte, sans cloud, sans agent à installer.">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#haut"><img src="icone.png" width="34" height="34" alt=""> ServerDock</a>
+    <nav aria-label="Sections">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#execution">Exécution</a>
+      <a href="#securite">Sécurité</a>
+      <a href="#aide">Aide</a>
+    </nav>
+    <button class="motion" type="button" aria-pressed="false" hidden>Figer<span> les animations</span></button>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero" id="haut">
+    <canvas class="holes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1><span>Vos</span> <span>serveurs</span> <span>Linux.</span> <br><span>Une</span> <span>seule</span> <span>fenêtre.</span></h1>
+      <p class="lead">Terminal, fichiers, monitoring et services par SSH, dans une application macOS native. Rien à installer sur vos serveurs, aucun compte à créer.</p>
+      <!-- Remplacer ce bloc quand le DMG est signé et notarisé : voir Documentation/RELEASE.md -->
+      <p class="status" id="telechargement"><strong>Téléchargement bientôt disponible</strong><span>Gratuit, macOS 14 ou plus récent</span></p>
+
+      <figure class="stage">
+        <div class="dock">
+          <div class="window overview" role="img" aria-label="Illustration : trois serveurs passent de l’état inconnu à connecté, avec un graphique du processeur et de la mémoire.">
+            <div class="title"><i></i><i></i><i></i><span>Vue d’ensemble</span></div>
+            <div class="cols">
+              <ul class="side"><li class="on">Vue d’ensemble</li><li>Serveurs</li><li>Terminal</li><li>Fichiers</li><li>Monitoring</li><li>Alertes</li></ul>
+              <div class="body">
+                <ul class="servers">
+                  <li><b>web-1</b><span class="state" data-state="connected">Connecté</span></li>
+                  <li><b>db-1</b><span class="state" data-state="connected">Connecté</span></li>
+                  <li><b>homelab</b><span class="state" data-state="reachable">Accessible</span></li>
+                </ul>
+                <div class="graph"><p><span class="k cpu">CPU <b data-cpu>23 %</b></span><span class="k mem">Mémoire <b data-mem>58 %</b></span></p><canvas data-chart></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Illustration animée avec des données fictives.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="fonctions">
+    <h2 class="reveal">Tout ce que vous ouvriez dans quatre outils</h2>
+    <div class="deck">
+      <article>
+        <div class="text"><h3>Terminal</h3><p>Un vrai terminal, avec onglets, couleurs ANSI, recherche et zoom. Les programmes interactifs comme <code>top</code> fonctionnent.</p></div>
+        <div class="window" role="img" aria-label="Illustration : deux commandes sont saisies dans un terminal, uptime puis df."><div class="title"><i></i><i></i><i></i><span>demo@web-1</span></div>
+<pre class="term" data-term><span class="p">demo@web-1:~$</span> <span class="c">uptime</span>
+<span class="o"> 14:02:11 up 41 days,  load average: 0.21, 0.18, 0.16</span>
+<span class="p">demo@web-1:~$</span> <span class="c">df -h /</span>
+<span class="o">Size  Used Avail Use%
+ 40G   17G   21G  45%</span>
+<span class="p">demo@web-1:~$</span> <span class="caret"></span></pre></div>
+      </article>
+      <article>
+        <div class="text"><h3>Fichiers</h3><p>Déposez un fichier depuis le Finder, suivez sa vitesse, reprenez un transfert interrompu. Si le nom est déjà pris, vous choisissez.</p></div>
+        <div class="window" role="img" aria-label="Illustration : un fichier est envoyé vers le serveur, avec sa progression."><div class="title"><i></i><i></i><i></i><span>/var/www</span></div>
+          <ul class="files"><li><b>assets</b><span>Dossier</span></li><li><b>index.html</b><span>12 Ko</span></li><li><b>robots.txt</b><span>1 Ko</span></li><li class="new" data-new><b>photos.zip</b><span>48 Mo</span></li></ul>
+          <div class="transfer" data-transfer><p><b>photos.zip</b><span data-pct>Terminé</span></p><div class="track"><div></div></div></div></div>
+      </article>
+      <article>
+        <div class="text"><h3>Monitoring</h3><p>CPU, mémoire, disques, réseau et charge, avec leur historique. Un relevé toutes les 2 à 60 secondes. Une donnée absente n’est jamais affichée comme un zéro.</p></div>
+        <div class="window" role="img" aria-label="Illustration : un graphique du processeur et de la mémoire, et trois jauges de disque."><div class="title"><i></i><i></i><i></i><span>Ressources</span></div>
+          <div class="graph big"><p><span class="k cpu">CPU <b data-cpu>23 %</b></span><span class="k mem">Mémoire <b data-mem>58 %</b></span></p><canvas data-chart></canvas></div>
+          <ul class="disks"><li><span>/</span><div class="track"><div class="w45"></div></div><b>45 %</b></li><li><span>/home</span><div class="track"><div class="w72"></div></div><b>72 %</b></li><li><span>/srv</span><div class="track"><div class="w18"></div></div><b>18 %</b></li></ul></div>
+      </article>
+      <article>
+        <div class="text"><h3>Services</h3><p>Démarrez, arrêtez ou redémarrez un service systemd. ServerDock montre d’abord la commande exacte et attend votre accord.</p></div>
+        <div class="window" role="img" aria-label="Illustration : avant de redémarrer nginx, ServerDock affiche la commande et demande une confirmation."><div class="title"><i></i><i></i><i></i><span>Services</span></div>
+          <ul class="servers"><li><b>nginx.service</b><span class="state" data-state="connected" data-svc>Actif</span></li><li><b>postgresql.service</b><span class="state" data-state="connected">Actif</span></li><li><b>cron.service</b><span class="state" data-state="connected">Actif</span></li></ul>
+          <div class="sheet" data-sheet><p><b>Redémarrer nginx.service ?</b></p><code>systemctl --no-ask-password restart nginx.service</code><p class="btns"><span>Annuler</span><span class="go">Redémarrer</span></p></div></div>
+      </article>
+    </div>
+    <dl class="more">
+      <div class="reveal"><dt>Inventaire</dt><dd>Système, matériel, disques et adresses, avec les changements depuis le relevé précédent. Export PDF, CSV et JSON.</dd></div>
+      <div class="reveal"><dt>Commandes favorites</dt><dd>Votre bibliothèque, affichée avant chaque exécution, sur un seul serveur à la fois.</dd></div>
+      <div class="reveal"><dt>Alertes</dt><dd>Serveur injoignable, CPU, mémoire, disque ou service arrêté, avec vos seuils et une durée minimale.</dd></div>
+      <div class="reveal"><dt>Palette <kbd>Cmd</kbd> <kbd>K</kbd></dt><dd>Un serveur, une action ou une commande, sans quitter le clavier.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" id="execution">
+    <div class="wrap split">
+      <div class="reveal">
+        <h2>Ce qui s’exécute sur vos serveurs</h2>
+        <p>Ajouter un serveur n’exécute aucune commande. Le monitoring est désactivé au départ. Une fois activé, il lit ces sources et ne modifie rien.</p>
+        <p>Aucun privilège n’est nécessaire pour ces lectures.</p>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Sources lues par le monitoring">
+        <table data-scan>
+          <thead><tr><th scope="col">Mesure</th><th scope="col">Source lue</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">CPU</th><td><code>/proc/stat</code></td></tr>
+            <tr><th scope="row">Mémoire et swap</th><td><code>/proc/meminfo</code></td></tr>
+            <tr><th scope="row">Charge</th><td><code>/proc/loadavg</code></td></tr>
+            <tr><th scope="row">Réseau</th><td><code>/proc/net/dev</code></td></tr>
+            <tr><th scope="row">Partitions</th><td><code>df -PkT</code></td></tr>
+            <tr><th scope="row">Température</th><td><code>/sys/class/thermal</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="securite">
+    <h2 class="reveal">Un serveur qui change d’identité est bloqué</h2>
+    <div class="split">
+      <div class="reveal">
+        <p>À la première connexion, ServerDock affiche l’empreinte du serveur et attend votre accord. Si elle change plus tard, la connexion est bloquée et aucun secret n’est envoyé avant votre décision.</p>
+        <p><button class="try" type="button" hidden>Simuler une clé modifiée</button></p>
+      </div>
+      <div class="key" data-key="ok">
+        <p class="verdict" role="status">Empreinte reconnue, connexion autorisée</p>
+        <dl><div><dt>Approuvée</dt><dd><code data-known>SHA256:ExempleFictifA7kQ2vT9mXc4RzL8wPb5NhY3sJdG</code></dd></div><div><dt>Présentée</dt><dd><code data-shown>SHA256:ExempleFictifA7kQ2vT9mXc4RzL8wPb5NhY3sJdG</code></dd></div></dl>
+      </div>
+    </div>
+    <ul class="facts">
+      <li class="reveal"><strong>Secrets dans le trousseau.</strong> Mots de passe et clés importées sont confiés à macOS et exclus des exports.</li>
+      <li class="reveal"><strong>Aucune télémétrie.</strong> ServerDock ne contacte que les serveurs que vous ajoutez.</li>
+      <li class="reveal"><strong>OpenSSH de macOS.</strong> Ses algorithmes ne sont pas affaiblis.</li>
+      <li class="reveal"><strong>Touch ID en option.</strong> Le verrouillage protège l’écran, pas la base locale : activez aussi FileVault.</li>
+    </ul>
+  </section>
+
+  <section class="wrap split lined" id="limites">
+    <h2 class="reveal">À savoir avant d’installer</h2>
+    <ul class="plain">
+      <li>Les mesures et les alertes s’arrêtent quand ServerDock est quitté. Ce n’est pas une surveillance permanente.</li>
+      <li>Le monitoring demande Linux. Les relevés ont été vérifiés pour Debian, Ubuntu, AlmaLinux, Rocky Linux, Fedora, Arch Linux et Proxmox VE.</li>
+      <li>Une action <code>sudo</code> qui demande un mot de passe échoue, sans rien modifier.</li>
+      <li>Un fichier distant ne se glisse pas vers le Finder : le téléchargement passe par le menu.</li>
+      <li>L’application est prévue pour Apple Silicon et Intel, mais n’a pas encore été essayée sur un Mac Intel.</li>
+      <li>Aucun audit de sécurité externe n’a été réalisé.</li>
+    </ul>
+  </section>
+
+  <section class="wrap split lined" id="aide">
+    <h2 class="reveal">Aide</h2>
+    <div>
+      <details><summary>Que faut-il sur le serveur ?</summary><p>Un accès SSH. L’explorateur de fichiers demande aussi le service SFTP, actif par défaut avec OpenSSH.</p></details>
+      <details><summary>macOS demande l’accès au trousseau. Est-ce normal ?</summary><p>Oui, si la demande vient de ServerDock. Saisissez le mot de passe de votre session Mac, pas celui du serveur, puis choisissez <b>Toujours autoriser</b>.</p></details>
+      <details><summary>Comment vérifier l’empreinte d’un serveur ?</summary><p>Sur la console du serveur ou chez votre hébergeur, lancez cette commande et comparez le résultat avec l’empreinte affichée :</p><pre tabindex="0"><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code></pre></details>
+      <details><summary>Le serveur ferme la connexion avant l’authentification.</summary><p>Il bloque peut-être votre adresse pour un moment, après trop de tentatives. Patientez une minute, puis réessayez.</p></details>
+      <details><summary>L’export sauvegarde-t-il mes serveurs ?</summary><p>Non. Il contient la configuration de ServerDock, sans mots de passe ni clés. Sauvegardez vos serveurs séparément.</p></details>
+      <h3>Nous écrire</h3>
+      <p>Sur Telegram : <a class="contact" href="https://t.me/radeon13" rel="noopener noreferrer">@radeon13</a></p>
+      <p>Pour signaler une faille, utilisez le même contact. N’envoyez jamais de mot de passe ni de clé privée sur Telegram.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="slogan" lang="en">Your infrastructure. <br>Under control.</p>
+    <p><strong>ServerDock</strong>, édité par AQUITERA. Gratuit, pour un usage personnel ou professionnel.</p>
+    <p>Cette page n’utilise ni cookie, ni traceur, ni service externe.</p>
+    <!-- Avant de proposer le DMG : ajouter ici le titulaire et un lien vers licence.txt. -->
+  </div>
+</footer>
+</body>
+</html>
