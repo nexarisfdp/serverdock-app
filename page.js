@@ -192,6 +192,21 @@
     if (mine === turn) shown.textContent = target;
   });
 
+  // MARK: Installation. Le lien télécharge l'image lui-même ; le script ne fait qu'ajouter l'animation et le guide.
+  const guide = $(".guide"), installs = $$("[data-install]");
+  for (const link of installs) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || link.classList.contains("docked")) return;
+      link.classList.add("docked");
+      $("[data-label]", link).textContent = "Téléchargement lancé";
+      setTimeout(() => { if (!guide.open) guide.showModal(); }, still ? 0 : 1100);
+    });
+  }
+  guide.addEventListener("close", () => {
+    for (const link of installs) { link.classList.remove("docked"); $("[data-label]", link).textContent = "Installer ServerDock"; }
+  });
+  guide.addEventListener("click", event => { if (event.target === guide) guide.close(); });
+
   // MARK: Visibilité et bouton
   const watcher = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {

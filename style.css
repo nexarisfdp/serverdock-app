@@ -50,9 +50,49 @@ h1 span:nth-of-type(4) { animation-delay: .28s; } h1 span:nth-of-type(5) { anima
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; animation: rise .9s .6s var(--out) both; }
 .get p { color: var(--muted); }
 .get .contact { padding-block: 0; }
-.download { display: inline-flex; align-items: center; min-height: 56px; padding: 0 1.9rem; border-radius: 14px; background: #1a5fcb; color: #fff; font-size: 1.15rem; font-weight: 650; text-decoration: none; transition: transform .25s var(--spring), background .2s; }
-.download:hover { background: #144da6; transform: translateY(-2px); }
-.download:active { transform: scale(.97); }
+/* Bouton d'installation : un serveur qui se pose dans le socle de l'icône. */
+.install { position: relative; display: inline-block; padding: 14px 13px 13px; color: #eef0f3; text-decoration: none; border-radius: 26px; -webkit-tap-highlight-color: transparent; }
+.install::before {
+  content: ""; position: absolute; inset: 46% 0 0; border: 6px solid transparent; border-top: 0; border-radius: 0 0 26px 26px;
+  background: linear-gradient(90deg, #1f6feb, #35b6cf) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  transition: filter .3s;
+}
+.slab { position: relative; display: flex; align-items: center; gap: 1.2rem; min-height: 98px; padding: 1rem 1.6rem 1rem 1.3rem; border-radius: 18px; background: #1a1d22; box-shadow: 0 0 0 1px #3a404a, 0 18px 30px -14px rgb(8 12 20 / .6); transform: translateY(-7px); transition: transform .5s var(--spring), box-shadow .3s; animation: hover 3.6s ease-in-out infinite; }
+@keyframes hover { 50% { translate: 0 -4px; } }
+.label b, .label small { display: block; line-height: 1.25; }
+.label { min-width: 15.4rem; }
+.slab img { width: 62px; height: 62px; }
+.label b { font-size: 1.5rem; letter-spacing: -.025em; white-space: nowrap; }
+.label small { color: #a6afbc; font-size: .95rem; margin-top: .2rem; }
+.vents { --dots: radial-gradient(circle, currentColor 2px, transparent 2.4px) 0 0 / 11px 11px; position: relative; width: 55px; height: 44px; color: #414853; background: var(--dots); margin-left: .6rem; }
+.vents::after { content: ""; position: absolute; inset: 0; color: #6aa6ff; background: var(--dots); -webkit-mask: linear-gradient(100deg, transparent 35%, #000 50%, transparent 65%) 100% 0 / 300% 100%; mask: linear-gradient(100deg, transparent 35%, #000 50%, transparent 65%) 100% 0 / 300% 100%; animation: air 2.6s linear infinite; }
+@keyframes air { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+.led { width: 11px; height: 11px; border-radius: 50%; background: #35b6cf; flex: none; transition: background .3s; }
+.install:hover .slab { transform: translateY(-13px); box-shadow: 0 0 0 1px #5b6574, 0 28px 36px -16px rgb(31 111 235 / .55); }
+.install:hover .vents::after { animation-duration: .9s; }
+.install:hover::before { filter: brightness(1.15); }
+.install:active .slab, .install.docked .slab { transform: translateY(0); animation-play-state: paused; }
+.install.docked .led { background: #3fbf7f; animation: lit 1s ease-out 2; }
+@keyframes lit { from { box-shadow: 0 0 0 0 rgb(63 191 127 / .7); } to { box-shadow: 0 0 0 16px transparent; } }
+
+.guide { margin: auto; width: min(36rem, 100% - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; border: 1px solid var(--border); border-radius: 26px; background: var(--surface); color: var(--ink); padding: clamp(1.3rem, 5vw, 2.4rem); }
+.guide[open] { animation: open .6s var(--spring); }
+.guide::backdrop { background: rgb(8 12 20 / .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@keyframes open { from { opacity: 0; transform: translateY(40px) scale(.96); } }
+.guide h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); outline: none; }
+.guide h2 + p { margin-top: .6rem; }
+.move { display: flex; align-items: center; justify-content: space-between; margin: 1.3rem 0 .6rem; padding: 1.1rem clamp(1rem, 6vw, 2.6rem); border-radius: 16px; background: #16181c; color: #eef0f3; container-type: inline-size; }
+.move img { position: relative; z-index: 1; animation: drag 3.4s var(--out) infinite; }
+@keyframes drag { 0%, 18% { transform: none; opacity: 1; } 62% { transform: translateX(calc(100cqw - 95px)) scale(.5); opacity: 1; } 72%, 90% { transform: translateX(calc(100cqw - 95px)) scale(.3); opacity: 0; } 91% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+.path { flex: 1; margin-inline: 1rem; border-top: 3px dotted #5b6574; }
+.folder { display: grid; justify-items: center; gap: .4rem; font-size: .92rem; width: 106px; }
+.folder i { position: relative; width: 78px; height: 56px; border-radius: 4px 10px 10px 10px; background: #3d8bff; margin-top: 8px; animation: catch 3.4s infinite; }
+.folder i::before { content: ""; position: absolute; left: 0; top: -9px; width: 34px; height: 12px; border-radius: 6px 6px 0 0; background: #2f74dc; }
+@keyframes catch { 0%, 60%, 80%, 100% { transform: none; } 68% { transform: scale(1.12); } }
+.note { color: var(--muted); font-size: .98rem; margin-top: .6rem; }
+.guide form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.2rem; margin-top: 1.3rem; }
 .stage { margin-top: clamp(3rem, 7vw, 5.5rem); }
 .dock { position: relative; padding: 0 clamp(.9rem, 2.2vw, 1.8rem) clamp(.9rem, 2.2vw, 1.8rem); }
 .dock::after {
@@ -193,6 +233,8 @@ footer p + p { margin-top: .4rem; }
   .cols { grid-template-columns: minmax(0, 1fr); } .side { display: none; }
   .body .servers, .facts { grid-template-columns: minmax(0, 1fr); }
   .dock { padding-inline: .8rem; }
+  .install { display: block; } .slab { gap: .9rem; padding-inline: .9rem 1.1rem; } .slab img { width: 46px; height: 46px; } .label { min-width: 0; flex: 1; } .label b { font-size: clamp(1rem, 4.7vw, 1.3rem); } .vents { display: none; }
+  .get .install { width: 100%; }
   .term { min-height: 19.5rem; font-size: .84rem; padding: 1rem; }
   th, td { padding-inline: .8rem; } td code { font-size: .86em; }
 }
@@ -215,3 +257,4 @@ footer p + p { margin-top: .4rem; }
 .sum { overflow-x: auto; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; padding: .8rem 1rem; margin-top: .6rem; }
 .wraps { white-space: pre-wrap; overflow-wrap: anywhere; }
 .sum + p { margin-top: 1.2rem; }
+@media (max-width: 21.5rem) { .slab img { width: 36px; height: 36px; } .slab { gap: .6rem; } .led { width: 9px; height: 9px; } }

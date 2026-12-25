@@ -6,7 +6,7 @@
 <title>ServerDock : administrer ses serveurs Linux depuis un Mac</title>
 <meta name="description" content="Application macOS native et gratuite pour administrer des serveurs Linux par SSH : terminal, fichiers, monitoring et services. Sans compte, sans cloud, sans agent à installer.">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
@@ -36,8 +36,10 @@
       <p class="lead">Terminal, fichiers, monitoring et services par SSH, dans une application macOS native. Rien à installer sur vos serveurs, aucun compte à créer.</p>
       <!-- À chaque version : changer ce lien, le numéro et l'empreinte de la partie Installation. Voir Documentation/RELEASE.md -->
       <div class="get" id="telechargement">
-        <a class="download" href="https://github.com/nexarisfdp/serverdock-app/releases/download/v1.0.0/ServerDock-1.0.0.dmg">Télécharger pour Mac</a>
-        <p>Version 1.0.0, gratuite, 5,4 Mo. macOS 14 ou plus récent.<br>Non validée par Apple : <a class="contact" href="#installation">lisez comment l’installer</a>.</p>
+        <a class="install" href="https://github.com/nexarisfdp/serverdock-app/releases/download/v1.0.0/ServerDock-1.0.0.dmg" data-install>
+          <span class="slab"><img src="icone.png" width="52" height="52" alt=""><span class="label"><b data-label>Installer ServerDock</b><small>Gratuit, 5,4 Mo</small></span><span class="vents" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></span>
+        </a>
+        <p>Version 1.0.0. macOS 14 ou plus récent.<br>Non validée par Apple : <a class="contact" href="#installation">lisez comment l’installer</a>.</p>
       </div>
 
       <figure class="stage">
@@ -147,7 +149,10 @@
 
   <section class="wrap split lined" id="installation">
     <div class="reveal">
-      <h2>Installer ServerDock</h2>
+      <h2>Installation</h2>
+      <p><a class="install" href="https://github.com/nexarisfdp/serverdock-app/releases/download/v1.0.0/ServerDock-1.0.0.dmg" data-install>
+        <span class="slab"><img src="icone.png" width="52" height="52" alt=""><span class="label"><b data-label>Installer ServerDock</b><small>Gratuit, 5,4 Mo</small></span><span class="vents" aria-hidden="true"></span><span class="led" aria-hidden="true"></span></span>
+      </a></p>
       <p>Cette version n’est pas validée par Apple. macOS bloque donc son premier lancement, et c’est à vous de l’autoriser. Faites-le seulement si vous avez téléchargé ServerDock depuis cette page et si vous nous faites confiance.</p>
       <p>Pour vérifier votre téléchargement, lancez cette commande dans le Terminal :</p>
       <pre class="sum" tabindex="0"><code>shasum -a 256 ~/Downloads/ServerDock-1.0.0.dmg</code></pre>
@@ -198,5 +203,18 @@
     <p>© 2026 nexarisfdp. <a class="contact" href="licence.txt">Lire la licence</a></p>
   </div>
 </footer>
+
+<dialog class="guide" aria-labelledby="guide-titre">
+  <h2 id="guide-titre" tabindex="-1" autofocus>Le téléchargement est lancé</h2>
+  <p>Ouvrez ensuite l’image téléchargée. Voici la suite :</p>
+  <div class="move" role="img" aria-label="Illustration : l’icône de ServerDock est glissée dans le dossier Applications."><img src="icone.png" width="84" height="84" alt=""><span class="path"></span><span class="folder"><i></i>Applications</span></div>
+  <ol class="steps">
+    <li>Glissez ServerDock dans <b>Applications</b>.</li>
+    <li>Ouvrez-le. macOS le bloque : fermez le message, sans le mettre à la corbeille.</li>
+    <li>Dans <b>Réglages Système › Confidentialité et sécurité</b>, cliquez sur <b>Ouvrir quand même</b>.</li>
+  </ol>
+  <p class="note">macOS bloque ServerDock parce que cette version n’est pas validée par Apple. Continuez seulement si vous nous faites confiance.</p>
+  <form method="dialog"><a class="contact" href="https://github.com/nexarisfdp/serverdock-app/releases/download/v1.0.0/ServerDock-1.0.0.dmg">Relancer le téléchargement</a><button class="try">J’ai compris</button></form>
+</dialog>
 </body>
 </html>
