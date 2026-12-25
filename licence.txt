@@ -1,0 +1,37 @@
+LICENCE D'UTILISATION GRATUITE DE SERVERDOCK
+
+© 2026 nexarisfdp. Tous droits réservés, sauf ceux accordés ci-dessous.
+ServerDock est édité sous le nom AQUITERA. « Le titulaire » désigne la personne
+qui publie ServerDock sous le compte GitHub nexarisfdp : https://github.com/nexarisfdp
+Contact : @radeon13 sur Telegram.
+
+1. Droits accordés
+Le titulaire vous accorde gratuitement le droit, non exclusif et non cessible, d'installer et
+d'utiliser ServerDock sur vos ordinateurs, à titre personnel ou professionnel. Vous pouvez en
+faire des copies de sauvegarde.
+
+2. Limites
+Sans l'accord écrit du titulaire, vous ne pouvez pas vendre, louer ou redistribuer ServerDock,
+ni diffuser une version modifiée. Partagez plutôt l'adresse de la page officielle.
+Ces limites ne retirent aucun des droits que la loi vous garantit.
+
+3. Votre responsabilité
+ServerDock exécute sur vos serveurs les actions que vous demandez. Utilisez-le seulement sur des
+systèmes que vous êtes autorisé à administrer. Sauvegardez vos serveurs : l'export de ServerDock
+ne contient que sa configuration.
+
+4. Garantie et responsabilité du titulaire
+ServerDock est fourni gratuitement et en l'état, sans garantie de fonctionnement continu, de
+correction ou de mise à jour. Dans les limites permises par la loi, le titulaire n'est pas
+responsable des dommages liés à son utilisation, notamment des pertes de données ou des
+interruptions de service. Rien ici n'exclut une responsabilité que la loi interdit d'exclure.
+
+5. Données
+ServerDock n'envoie aucune donnée au titulaire. Vos configurations restent sur votre Mac.
+
+6. Fin de la licence
+La licence prend fin si vous ne respectez pas ces conditions. Vous pouvez y mettre fin à tout
+moment en supprimant ServerDock.
+
+7. Composants tiers
+Les composants tiers restent soumis à leurs propres licences, fournies avec l'application.

@@ -34,8 +34,11 @@
     <div class="wrap">
       <h1><span>Vos</span> <span>serveurs</span> <span>Linux.</span> <br><span>Une</span> <span>seule</span> <span>fenêtre.</span></h1>
       <p class="lead">Terminal, fichiers, monitoring et services par SSH, dans une application macOS native. Rien à installer sur vos serveurs, aucun compte à créer.</p>
-      <!-- Remplacer ce bloc quand le DMG est signé et notarisé : voir Documentation/RELEASE.md -->
-      <p class="status" id="telechargement"><strong>Téléchargement bientôt disponible</strong><span>Gratuit, macOS 14 ou plus récent</span></p>
+      <!-- À chaque version : changer ce lien, le numéro et l'empreinte de la partie Installation. Voir Documentation/RELEASE.md -->
+      <div class="get" id="telechargement">
+        <a class="download" href="https://github.com/nexarisfdp/serverdock-app/releases/download/v1.0.0/ServerDock-1.0.0.dmg">Télécharger pour Mac</a>
+        <p>Version 1.0.0, gratuite, 5,4 Mo. macOS 14 ou plus récent.<br>Non validée par Apple : <a class="contact" href="#installation">lisez comment l’installer</a>.</p>
+      </div>
 
       <figure class="stage">
         <div class="dock">
@@ -142,6 +145,23 @@
     </ul>
   </section>
 
+  <section class="wrap split lined" id="installation">
+    <div class="reveal">
+      <h2>Installer ServerDock</h2>
+      <p>Cette version n’est pas validée par Apple. macOS bloque donc son premier lancement, et c’est à vous de l’autoriser. Faites-le seulement si vous avez téléchargé ServerDock depuis cette page et si vous nous faites confiance.</p>
+      <p>Pour vérifier votre téléchargement, lancez cette commande dans le Terminal :</p>
+      <pre class="sum" tabindex="0"><code>shasum -a 256 ~/Downloads/ServerDock-1.0.0.dmg</code></pre>
+      <p>Le résultat doit commencer par cette empreinte :</p>
+      <pre class="sum wraps"><code>ff4f59a21374d0d5eec6256dad4c89271a55e7e142265b1c3e9ace48100f2d1a</code></pre>
+    </div>
+    <ol class="steps">
+      <li>Ouvrez l’image téléchargée et glissez ServerDock dans <b>Applications</b>.</li>
+      <li>Ouvrez ServerDock. macOS indique qu’il ne peut pas le vérifier : fermez ce message sans placer l’application dans la corbeille.</li>
+      <li>Ouvrez <b>Réglages Système › Confidentialité et sécurité</b> et descendez jusqu’à <b>Sécurité</b>. Le bouton reste affiché environ une heure.</li>
+      <li>Cliquez sur <b>Ouvrir quand même</b>, puis saisissez le mot de passe de votre session Mac.</li>
+    </ol>
+  </section>
+
   <section class="wrap split lined" id="limites">
     <h2 class="reveal">À savoir avant d’installer</h2>
     <ul class="plain">
@@ -151,6 +171,7 @@
       <li>Un fichier distant ne se glisse pas vers le Finder : le téléchargement passe par le menu.</li>
       <li>L’application est prévue pour Apple Silicon et Intel, mais n’a pas encore été essayée sur un Mac Intel.</li>
       <li>Aucun audit de sécurité externe n’a été réalisé.</li>
+      <li>Après une mise à jour, macOS peut redemander l’accès au trousseau pour lire vos mots de passe enregistrés.</li>
     </ul>
   </section>
 
@@ -174,7 +195,7 @@
     <p class="slogan" lang="en">Your infrastructure. <br>Under control.</p>
     <p><strong>ServerDock</strong>, édité par AQUITERA. Gratuit, pour un usage personnel ou professionnel.</p>
     <p>Cette page n’utilise ni cookie, ni traceur, ni service externe.</p>
-    <!-- Avant de proposer le DMG : ajouter ici le titulaire et un lien vers licence.txt. -->
+    <p>© 2026 nexarisfdp. <a class="contact" href="licence.txt">Lire la licence</a></p>
   </div>
 </footer>
 </body>
